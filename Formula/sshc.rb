@@ -6,18 +6,18 @@ class Sshc < Formula
   desc "Manage OpenSSH configuration and connect from one window"
   homepage "https://github.com/aida0710/sshc"
   license "Apache-2.0"
-  url "https://github.com/aida0710/sshc/archive/refs/tags/v0.70.1.tar.gz"
-  sha256 "291051d6a9ccbfca5b859304e17675093e90f136e41a5197fd9375963f893f53"
+  url "https://github.com/aida0710/sshc/archive/refs/tags/v0.71.0.tar.gz"
+  sha256 "461bee9f4efcf32d5e3051764769c025d76e9a362dd605fa3757675edcc0da10"
   head "https://github.com/aida0710/sshc.git", branch: "main"
 
   # タグのソースアーカイブには .git が無く、Go がコミットとコミット日時
   # （vcs.revision・vcs.time）を記録できない。release workflow がタグのコミットと
   # その日時（UTC の RFC 3339）を書き込み、ビルドで渡す。
-  SOURCE_REVISION = "ec470865ecb64224c879fed356e56274d735c9b2".freeze
-  SOURCE_COMMIT_TIME = "2026-11-25T14:15:52Z".freeze
+  SOURCE_REVISION = "cbe26fc23b83b682120548bffb109ad5eed1d415".freeze
+  SOURCE_COMMIT_TIME = "2026-11-30T13:44:19Z".freeze
 
   depends_on "go" => :build
-  # 利用者の PATH の node を替えないよう、keg-only の node@24 で画面を組み立てる。node@26 は今は node の別名で、
+  # ユーザーの PATH の node を替えないよう、keg-only の node@24 で画面を組み立てる。node@26 は今は node の別名で、
   # 入れると PATH の node が 26 になり、自分で link してある node@22 なども外れる。CI・リリースの Node 26 と同じ
   # 画面になることは、CI（jobs.web-checks）が両方で組み立てて確かめる。
   depends_on "node@24" => :build

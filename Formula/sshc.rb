@@ -6,15 +6,15 @@ class Sshc < Formula
   desc "Manage OpenSSH configuration and connect from one window"
   homepage "https://github.com/aida0710/sshc"
   license "Apache-2.0"
-  url "https://github.com/aida0710/sshc/archive/refs/tags/v0.89.1.tar.gz"
-  sha256 "92e8c1178782003f5e3efaaf98f32ee87f6dabd4c0acd50c44459ce6d4ea253d"
+  url "https://github.com/aida0710/sshc/archive/refs/tags/v0.90.0.tar.gz"
+  sha256 "05afc9c51b1961ae54b34f5e6e3f0a1b5fbb6089fc759f9a5fd79db64f80c69f"
   head "https://github.com/aida0710/sshc.git", branch: "main"
 
   # タグのソースアーカイブには .git が無く、Go がコミットとコミット日時
   # （vcs.revision・vcs.time）を記録できない。release workflow がタグのコミットと
   # その日時（UTC の RFC 3339）を書き込み、ビルドで渡す。
-  SOURCE_REVISION = "8679ce941ba5b4b927d10dd2c4ff5fffc021c5a3".freeze
-  SOURCE_COMMIT_TIME = "2026-12-16T02:11:56Z".freeze
+  SOURCE_REVISION = "e07156c728603e26d65c4fe188fa9612b54d8a44".freeze
+  SOURCE_COMMIT_TIME = "2026-12-18T08:06:57Z".freeze
 
   depends_on "go" => :build
   # ユーザーの PATH の node を替えないよう、keg-only の node@24 で画面を組み立てる。node@26 は今は node の別名で、
